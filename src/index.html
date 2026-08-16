@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Architect-Builder Workflow Sandbox</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f8fb;
+        --surface: #ffffff;
+        --text: #172033;
+        --muted: #5b6475;
+        --border: #d9deea;
+        --accent: #2563eb;
+        --accent-soft: #e8efff;
+        --shadow: 0 18px 45px rgba(23, 32, 51, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      main {
+        width: min(100% - 32px, 980px);
+        margin: 0 auto;
+        padding: 56px 0;
+      }
+
+      header {
+        margin-bottom: 32px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin-bottom: 16px;
+        font-size: clamp(2rem, 5vw, 4rem);
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      h2 {
+        margin-bottom: 14px;
+        font-size: clamp(1.45rem, 3vw, 2rem);
+        line-height: 1.2;
+      }
+
+      h3 {
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+        line-height: 1.3;
+      }
+
+      p {
+        color: var(--muted);
+      }
+
+      .intro {
+        max-width: 720px;
+        margin-bottom: 0;
+        font-size: 1.15rem;
+      }
+
+      .panel {
+        margin-top: 24px;
+        padding: clamp(22px, 4vw, 36px);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .workflow-card {
+        min-height: 100%;
+        padding: 20px;
+        background: #fbfcff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+
+      .workflow-card p {
+        margin-bottom: 0;
+      }
+
+      .steps {
+        display: grid;
+        gap: 14px;
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .steps li {
+        padding: 16px 18px;
+        background: var(--accent-soft);
+        border-left: 4px solid var(--accent);
+        border-radius: 6px;
+      }
+
+      .lessons {
+        margin-bottom: 0;
+        padding-left: 1.25rem;
+        color: var(--muted);
+      }
+
+      .lessons li + li {
+        margin-top: 8px;
+      }
+
+      .example-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 22px;
+      }
+
+      .example-box {
+        padding: 20px;
+        background: #fbfcff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+
+      .example-box p {
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 720px) {
+        main {
+          width: min(100% - 24px, 980px);
+          padding: 36px 0;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .example-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .panel {
+          margin-top: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Architect-Builder Workflow Sandbox</h1>
+        <p class="intro">
+          This local demonstration shows how an Architect defines intent and boundaries before a Builder implements a small, approved sprint.
+        </p>
+      </header>
+
+      <section class="panel" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">Architect → Builder Workflow</h2>
+        <div class="grid">
+          <article class="workflow-card">
+            <h3>Architect Layer</h3>
+            <p>
+              The Architect captures the product goal, target user, sprint objective, scope, constraints, and acceptance criteria before implementation starts.
+            </p>
+          </article>
+          <article class="workflow-card">
+            <h3>Builder Layer</h3>
+            <p>
+              The Builder reads the project files, summarizes the plan, waits for approval, and then implements only the work that has been authorized.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="context-title">
+        <h2 id="context-title">Why Structured Context Matters</h2>
+        <p>
+          Structured project files reduce ambiguity. They make goals, decisions, risks, and open questions visible so each sprint starts from shared context instead of memory or assumptions.
+        </p>
+        <p>
+          In this sandbox, the project folder is the source of truth. The README, docs, and planning files define what should be built and what should be left out.
+        </p>
+      </section>
+
+      <section class="panel" aria-labelledby="sprint-title">
+        <h2 id="sprint-title">Sprint Workflow Overview</h2>
+        <ol class="steps">
+          <li><strong>Define:</strong> write the objective, scope, constraints, and acceptance criteria.</li>
+          <li><strong>Review:</strong> have the Builder summarize the sprint before code is written.</li>
+          <li><strong>Approve:</strong> confirm the planned implementation is correct and bounded.</li>
+          <li><strong>Implement:</strong> create only the files and behavior approved for the sprint.</li>
+          <li><strong>Verify:</strong> compare the result against acceptance criteria and record the handoff.</li>
+        </ol>
+      </section>
+
+      <section class="panel" aria-labelledby="example-title">
+        <h2 id="example-title">Architect Pack &rarr; Builder Intake Example</h2>
+        <p>
+          A concrete sprint starts with a small Architect Pack, then moves through Builder intake, human approval, implementation, and project memory updates.
+        </p>
+        <ol class="steps">
+          <li><strong>Architect defines requirements:</strong> the objective, scope, constraints, and acceptance criteria are written into planning files.</li>
+          <li><strong>Builder summarizes intake:</strong> the Builder reads the project memory and confirms what will be changed before coding.</li>
+          <li><strong>Human approves implementation:</strong> the project owner confirms the plan is correct and bounded.</li>
+          <li><strong>Builder updates project memory:</strong> after accepted work, the Builder records completion, decisions, risks, and handoff notes.</li>
+        </ol>
+        <div class="example-grid">
+          <article class="example-box">
+            <h3>Sample Architect Prompt</h3>
+            <p>
+              "Prepare a sprint to add an example workflow section. Keep it static, use no JavaScript, and wait for approval before editing the page."
+            </p>
+          </article>
+          <article class="example-box">
+            <h3>Sample Builder Response</h3>
+            <p>
+              "I read the project memory, created the Sprint 002 planning files, and will only modify `src/index.html` after approval."
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="lessons-title">
+        <h2 id="lessons-title">Lessons Learned</h2>
+        <ul class="lessons">
+          <li>Clear planning files make small projects easier to control.</li>
+          <li>Explicit scope prevents accidental frameworks, tooling, or features from appearing.</li>
+          <li>A short approval checkpoint keeps the Builder aligned with the Architect's intent.</li>
+          <li>Acceptance criteria turn a vague task into a verifiable sprint outcome.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
